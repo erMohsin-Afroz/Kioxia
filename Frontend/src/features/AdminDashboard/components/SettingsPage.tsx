@@ -1,5 +1,6 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { CalendarDays, Clock3, Save, RefreshCw } from "lucide-react";
 
 import {
@@ -71,7 +72,7 @@ function SettingsPage() {
   const [success, setSuccess] = useState<string | null>(null);
 
   // Load saved event settings.
-  const loadSettings = async () => {
+  const loadSettings = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
@@ -93,15 +94,48 @@ function SettingsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
+  // Initial API loading.
   useEffect(() => {
-    void loadSettings();
+    let isMounted = true;
+
+    const fetchSettings = async () => {
+      try {
+        const result = await getAdminEventTimer();
+
+        if (!isMounted) return;
+
+        setEventDateTime(
+          getISTDateTimeValue(result.eventDateTime),
+        );
+
+        setSavedDateTime(result.eventDateTime);
+      } catch (err) {
+        if (!isMounted) return;
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load event timer settings.",
+        );
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void fetchSettings();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Save event date and time.
   const handleSave = async (
-    event: React.FormEvent<HTMLFormElement>,
+    event: FormEvent<HTMLFormElement>,
   ) => {
     event.preventDefault();
 

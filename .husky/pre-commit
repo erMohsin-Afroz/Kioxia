@@ -1,0 +1,5 @@
+# Frontend check
+npm --prefix frontend run lint
+
+# Backend check
+npm --prefix backend run typecheck
