@@ -1,0 +1,602 @@
+ .home-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #f5f3f4;
+  background: #050505;
+}
+
+.home-page button,
+.home-page a {
+  font: inherit;
+}
+
+.home-page button {
+  cursor: pointer;
+}
+
+/* ==============================
+   Hero Section
+================================= */
+
+.hero-section {
+  position: relative;
+  min-height: 590px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: min(1080px, calc(100% - 64px));
+  margin: 0 auto;
+  padding-top: 105px;
+}
+
+.hero-content {
+  width: min(520px, 55%);
+}
+
+.hero-eyebrow,
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 17px;
+  color: #d9a441;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero-eyebrow span,
+.section-eyebrow span {
+  width: 6px;
+  height: 6px;
+  background: #d9a441;
+  border-radius: 50%;
+}
+
+.hero-content h1 {
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: clamp(44px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+}
+
+.hero-x {
+  color: #d9a441;
+}
+
+.hero-description {
+  max-width: 500px;
+  margin: 0 0 12px;
+  color: #c1b8be;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.hero-description-secondary {
+  max-width: 510px;
+}
+
+.hero-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 23px;
+}
+
+.hero-meta-item,
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #eee8ec;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.meta-icon {
+  display: grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: #f0c66b;
+  font-size: 15px;
+  background: #21171d;
+  border: 1px solid #57402d;
+  border-radius: 50%;
+}
+
+.hero-location {
+  margin-top: 15px;
+}
+
+.location-icon {
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 26px;
+}
+
+.gold-button,
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 23px;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 30px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gold-button {
+  color: #100c07;
+  background: linear-gradient(100deg, #c18b2e, #f0cf7c);
+  border: 0;
+  box-shadow: 0 5px 18px rgba(217, 164, 65, 0.2);
+}
+
+.gold-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px rgba(217, 164, 65, 0.32);
+}
+
+.outline-button {
+  color: #f5f3f4;
+  background: transparent;
+  border: 1px solid #65515b;
+}
+
+.outline-button:hover {
+  border-color: #d9a441;
+}
+
+/* ==============================
+   Countdown
+================================= */
+
+.countdown-card {
+  width: 370px;
+  margin-top: 145px;
+  padding: 23px 22px;
+  background: rgba(35, 24, 30, 0.84);
+  border: 1px solid rgba(217, 164, 65, 0.22);
+  border-radius: 15px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.countdown-heading {
+  margin: 0 0 15px;
+  color: #b9aab2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 5px;
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 8px;
+}
+
+.countdown-item strong {
+  color: #e7b94f;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown-item span {
+  color: #a99da4;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+/* ==============================
+   Circuit Background
+================================= */
+
+.circuit-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.circuit-line {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 260px;
+  background: linear-gradient(
+    180deg,
+    rgba(141, 23, 78, 0.04),
+    rgba(141, 23, 78, 0.65),
+    rgba(217, 164, 65, 0.28)
+  );
+}
+
+.circuit-line::before {
+  position: absolute;
+  top: 0;
+  left: -17px;
+  width: 34px;
+  height: 115px;
+  border-right: 1px solid rgba(141, 23, 78, 0.32);
+  border-bottom: 1px solid rgba(141, 23, 78, 0.25);
+  border-radius: 0 0 12px 0;
+  content: "";
+}
+
+.circuit-line::after {
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  background: #9b1b59;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(217, 53, 130, 0.7);
+  content: "";
+}
+
+.circuit-line-1 { left: 4%; height: 210px; }
+.circuit-line-2 { left: 12%; height: 280px; }
+.circuit-line-3 { left: 20%; height: 185px; }
+.circuit-line-4 { left: 29%; height: 250px; }
+.circuit-line-5 { left: 37%; height: 170px; }
+.circuit-line-6 { left: 45%; height: 300px; }
+.circuit-line-7 { left: 53%; height: 190px; }
+.circuit-line-8 { left: 61%; height: 265px; }
+.circuit-line-9 { left: 69%; height: 200px; }
+.circuit-line-10 { left: 77%; height: 280px; }
+.circuit-line-11 { left: 85%; height: 170px; }
+.circuit-line-12 { left: 93%; height: 250px; }
+.circuit-line-13 { left: 25%; height: 120px; background: #b58a48; }
+.circuit-line-14 { left: 72%; height: 130px; background: #b58a48; }
+
+.hero-glow {
+  position: absolute;
+  top: 15%;
+  left: 30%;
+  width: 450px;
+  height: 320px;
+  background: rgba(135, 29, 69, 0.12);
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+/* ==============================
+   Why Attend
+================================= */
+
+.why-attend-section {
+  padding: 65px 24px 75px;
+  background: #050505;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #f7f4f5;
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+
+.centered-heading {
+  text-align: center;
+}
+
+.centered-heading .section-eyebrow {
+  justify-content: center;
+}
+
+.centered-heading h2 {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.benefit-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: min(760px, 100%);
+  margin: 35px auto 0;
+}
+
+.benefit-card {
+  min-height: 160px;
+  padding: 24px;
+  background: #171216;
+  border: 1px solid #292126;
+  border-radius: 12px;
+}
+
+.benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 17px;
+  color: #f0c66b;
+  font-size: 18px;
+  background: #2b211e;
+  border-radius: 9px;
+}
+
+.benefit-card h3 {
+  margin: 0 0 9px;
+  color: #f5f3f4;
+  font-size: 15px;
+}
+
+.benefit-card p {
+  margin: 0;
+  color: #a6a0a4;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   Agenda
+================================= */
+
+.agenda-section {
+  padding: 75px 24px;
+  background: #100c0f;
+}
+
+.section-inner {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+}
+
+.agenda-section .section-heading {
+  margin-bottom: 34px;
+}
+
+.agenda-table {
+  overflow: hidden;
+  background: #171216;
+  border: 1px solid #292126;
+  border-radius: 12px;
+}
+
+.agenda-row {
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  align-items: center;
+  min-height: 55px;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.agenda-row:last-child {
+  border-bottom: 0;
+}
+
+.agenda-time {
+  color: #e6b94e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.agenda-title {
+  color: #f0ecef;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==============================
+   Venue and RSVP
+================================= */
+
+.venue-section {
+  padding: 65px 24px;
+  background: #050505;
+}
+
+.venue-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 50px;
+  width: min(1000px, 100%);
+  margin: 0 auto;
+}
+
+.venue-details .section-eyebrow {
+  margin-bottom: 14px;
+}
+
+.venue-details h3 {
+  margin: 0 0 10px;
+  color: #f5f3f4;
+  font-size: 18px;
+}
+
+.venue-details > p:last-child {
+  margin: 0;
+  color: #a6a0a4;
+  font-size: 13px;
+}
+
+.rsvp-card {
+  padding: 24px;
+  background: #171216;
+  border: 1px solid #292126;
+  border-radius: 12px;
+}
+
+.rsvp-card h3 {
+  margin: 0 0 14px;
+  color: #f5f3f4;
+  font-size: 15px;
+}
+
+.rsvp-card p {
+  margin: 6px 0;
+  color: #aaa0a6;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   Join Us
+================================= */
+
+.join-section {
+  position: relative;
+  width: min(850px, calc(100% - 48px));
+  margin: 0 auto 65px;
+  padding: 42px 20px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(141, 23, 78, 0.10),
+    rgba(5, 5, 5, 0.2)
+  );
+  border-top: 1px solid rgba(141, 23, 78, 0.14);
+  box-shadow: 0 -15px 35px rgba(141, 23, 78, 0.07);
+}
+
+.join-section .section-eyebrow {
+  justify-content: center;
+  margin-bottom: 13px;
+}
+
+.join-section h2 {
+  margin: 0 0 20px;
+  color: #f5f3f4;
+  font-size: 23px;
+}
+
+/* ==============================
+   Responsive Layout
+================================= */
+
+@media (max-width: 900px) {
+  .hero-inner {
+    gap: 25px;
+  }
+
+  .countdown-card {
+    width: 310px;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .hero-section {
+    min-height: auto;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    width: calc(100% - 40px);
+    padding: 75px 0 65px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(43px, 12vw, 60px);
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .countdown-card {
+    width: 100%;
+    margin-top: 35px;
+  }
+
+  .countdown-item strong {
+    font-size: 23px;
+  }
+
+  .why-attend-section {
+    padding: 55px 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .benefit-cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .agenda-section {
+    padding: 55px 18px;
+  }
+
+  .agenda-row {
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+    min-height: 60px;
+    padding: 0 12px;
+  }
+
+  .agenda-time,
+  .agenda-title {
+    font-size: 10px;
+  }
+
+  .venue-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .join-section h2 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .countdown-grid {
+    gap: 5px;
+  }
+
+  .countdown-item strong {
+    font-size: 20px;
+  }
+
+  .agenda-row {
+    grid-template-columns: 105px 1fr;
+  }
+}
+

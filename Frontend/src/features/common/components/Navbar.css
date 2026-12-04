@@ -1,0 +1,406 @@
+.home-header {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 66px;
+  background: #080708;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.12);
+}
+
+.home-header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 80px);
+  max-width: none;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.home-brand,
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-brand {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.home-kioxia-logo {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.home-kioxia-logo span {
+  color: #d9a441;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 21px;
+  background: #62545b;
+}
+
+.wpg-logo {
+  padding: 3px 5px;
+  color: #eee5e9;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  border: 1px solid #a99aa2;
+  border-radius: 50%;
+}
+
+.home-navigation {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  transform: translateX(-50%);
+}
+
+.home-navigation button {
+  position: relative;
+  padding: 0;
+  color: #d2cbd0;
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.home-navigation button:hover,
+.home-navigation button.active {
+  color: #fff;
+}
+
+.home-navigation button.active::after {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #d9a441;
+  content: "";
+}
+
+.home-header-actions {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.home-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  color: #f5f3f4;
+  background: transparent;
+  border: 1px solid rgba(217, 164, 65, 0.35);
+  border-radius: 9px;
+}
+
+.home-menu-toggle span {
+  display: block;
+  width: 17px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.home-menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.home-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.home-menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.home-user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+.home-user-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  color: #f5f3f4;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.home-user-profile-button:hover,
+.home-user-profile-button[aria-expanded="true"] {
+  background: rgba(217, 164, 65, 0.08);
+  border-color: rgba(217, 164, 65, 0.3);
+}
+
+.home-user-avatar {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  color: #e6bd64;
+  background: rgba(217, 164, 65, 0.12);
+  border: 1px solid rgba(217, 164, 65, 0.25);
+  border-radius: 50%;
+}
+
+.home-user-name {
+  max-width: 130px;
+  overflow: hidden;
+  color: #eee8ec;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-user-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #c7bdc3;
+  border-bottom: 1.5px solid #c7bdc3;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.home-user-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 30;
+  width: 210px;
+  padding: 9px;
+  background: #110d10;
+  border: 1px solid rgba(217, 164, 65, 0.25);
+  border-radius: 11px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.home-dropdown-user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.home-dropdown-user strong {
+  color: #fff;
+  font-size: 12px;
+}
+
+.home-dropdown-user span {
+  color: #a69ba2;
+  font-size: 10px;
+}
+
+.home-dropdown-item,
+.home-logout-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 10px;
+  color: #e9e1e6;
+  font-size: 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.home-dropdown-item:hover {
+  color: #e6bd64;
+  background: rgba(217, 164, 65, 0.08);
+}
+
+.home-logout-button {
+  color: #ffaaaa;
+}
+
+.home-logout-button:hover {
+  background: rgba(220, 55, 55, 0.1);
+}
+
+.home-navigation .feedback-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 19px;
+  margin-left: 8px;
+  color: #171009;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #e6bd64, #c99132);
+  border: 1px solid #e6bd64;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.home-navigation .feedback-link:hover {
+  color: #100c07;
+  background: linear-gradient(135deg, #f0ca76, #d9a441);
+  border-color: #f0ca76;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(217, 164, 65, 0.25);
+}
+
+.home-navigation .feedback-link:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 650px) {
+  .home-header {
+    height: 66px;
+    min-height: 66px;
+  }
+
+  .home-header-inner {
+    width: calc(100% - 30px);
+    height: 66px;
+    min-height: 66px;
+    gap: 12px;
+  }
+
+  .home-brand {
+    flex-shrink: 0;
+    gap: 9px;
+  }
+
+  .home-kioxia-logo {
+    font-size: 21px;
+  }
+
+  .home-header-actions {
+    position: relative;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .home-navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: auto;
+    z-index: 20;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: min(230px, calc(100vw - 30px));
+    padding: 8px;
+    background: #100c0f;
+    border: 1px solid rgba(217, 164, 65, 0.25);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+    transform: none;
+  }
+
+  .home-navigation.is-open {
+    display: flex;
+  }
+
+  .home-navigation button,
+  .home-navigation .feedback-link {
+    display: block;
+    padding: 12px;
+    margin: 0;
+    font-size: 12px;
+    text-align: left;
+    border: 0;
+    border-radius: 7px;
+  }
+
+  .home-navigation button:hover,
+  .home-navigation button.active {
+    color: #e6b94e;
+    background: rgba(217, 164, 65, 0.08);
+  }
+
+  .home-navigation button.active::after {
+    display: none;
+  }
+
+  .home-navigation .feedback-link {
+    color: #171009;
+    text-align: center;
+  }
+
+  .home-menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .home-user-profile {
+    order: 0;
+    margin-left: 0;
+  }
+
+  .home-user-profile-button {
+    gap: 6px;
+    padding: 3px 4px;
+  }
+
+  .home-user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .home-user-name {
+    max-width: 82px;
+    font-size: 12px;
+  }
+
+  .home-user-dropdown {
+    top: calc(100% + 9px);
+    right: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-kioxia-logo {
+    font-size: 19px;
+  }
+
+  .home-user-name {
+    max-width: 68px;
+  }
+
+  .home-header-actions {
+    gap: 7px;
+  }
+}

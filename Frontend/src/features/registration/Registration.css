@@ -1,0 +1,584 @@
+
+.registration-page {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 40px 20px;
+  overflow: auto;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(116, 24, 69, 0.28) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 88% 82%,
+      rgba(158, 105, 35, 0.16) 0%,
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      #1b1119 0%,
+      #100b10 48%,
+      #050505 100%
+    );
+}
+
+.registration-container {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+}
+
+/* Branding */
+
+.registration-branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.kioxia-logo {
+  color: #f5f3f4;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 3px;
+}
+
+.kioxia-x {
+  color: #d9a441;
+}
+
+.kioxia-tagline {
+  margin: 9px 0 0;
+  color: #e6b94e;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 6px;
+}
+
+/* Registration Card */
+
+.registration-card {
+  width: 100%;
+  padding: 34px 36px;
+
+  background: rgba(29, 19, 27, 0.92);
+  border: 1px solid rgba(190, 137, 76, 0.24);
+  border-radius: 20px;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(141, 23, 78, 0.09);
+}
+
+/* Header */
+
+.registration-header {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.registration-header h1 {
+  margin: 0 0 8px;
+  color: #f5f3f4;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.registration-header p {
+  margin: 0;
+  color: #a6a0a4;
+  font-size: 12px;
+}
+
+/* Progress */
+
+.registration-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.registration-progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 105px;
+  text-align: center;
+}
+
+.registration-progress-step span {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  color: #a6a0a4;
+  font-size: 12px;
+  font-weight: 700;
+
+  background: #0c0a0b;
+  border: 1px solid #41323c;
+  border-radius: 50%;
+}
+
+.registration-progress-step.active span {
+  color: #100c07;
+  background: #e6b94e;
+  border-color: #e6b94e;
+}
+
+.registration-progress-step p {
+  margin: 0;
+  color: #777176;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.registration-progress-step.active p {
+  color: #e6b94e;
+}
+
+.registration-progress-line {
+  width: 90px;
+  height: 1px;
+  margin: 0 8px 20px;
+  background: #41323c;
+}
+
+/* Form Grid */
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.registration-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.registration-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.registration-field-full {
+  grid-column: 1 / -1;
+}
+
+.registration-field label {
+  color: #f5f3f4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.registration-field label span {
+  color: #e65b7c;
+  margin-left: 2px;
+}
+
+/* Inputs and Select */
+
+.registration-field input,
+.registration-field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+
+  color: #f5f3f4;
+  font-size: 12px;
+
+  background: rgba(8, 7, 8, 0.9);
+  border: 1px solid #41323c;
+  border-radius: 7px;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.registration-field input::placeholder {
+  color: #898087;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+  border-color: #d9a441;
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.10);
+}
+
+.registration-field input[readonly] {
+  color: #a6a0a4;
+  cursor: not-allowed;
+}
+
+.registration-field select option {
+  color: #f5f3f4;
+  background: #171216;
+}
+
+/* Buttons */
+
+.registration-continue-button,
+.registration-back-button {
+  min-height: 42px;
+  padding: 10px 20px;
+
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.registration-continue-button {
+  width: 100%;
+  color: #100c07;
+
+  background: linear-gradient(
+    100deg,
+    #c18b2e 0%,
+    #e6b94e 55%,
+    #f0cf7c 100%
+  );
+
+  border: none;
+  box-shadow: 0 5px 18px rgba(217, 164, 65, 0.22);
+}
+
+.registration-continue-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 22px rgba(217, 164, 65, 0.32);
+}
+
+.registration-back-button {
+  color: #f5f3f4;
+  background: transparent;
+  border: 1px solid #66505f;
+}
+
+.registration-back-button:hover {
+  border-color: #d9a441;
+}
+
+.registration-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.registration-actions .registration-back-button {
+  flex: 0 0 100px;
+}
+
+.registration-actions .registration-continue-button {
+  flex: 1;
+}
+
+.registration-continue-button:disabled,
+.registration-back-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .registration-page {
+    padding: 25px 15px;
+  }
+
+  .registration-card {
+    padding: 27px 20px;
+    border-radius: 16px;
+  }
+
+  .registration-branding {
+    margin-bottom: 22px;
+  }
+
+  .kioxia-logo {
+    font-size: 31px;
+  }
+
+  .registration-header h1 {
+    font-size: 24px;
+  }
+
+  .registration-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .registration-field-full {
+    grid-column: auto;
+  }
+
+  .registration-progress-step {
+    min-width: 95px;
+  }
+
+  .registration-progress-line {
+    width: 45px;
+  }
+}
+
+@media (max-width: 360px) {
+  .registration-actions {
+    flex-direction: column-reverse;
+  }
+
+  .registration-actions .registration-back-button,
+  .registration-actions .registration-continue-button {
+    width: 100%;
+    flex: auto;
+  }
+}
+.registration-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  border-radius: 6px;
+  background: rgba(255, 70, 70, 0.08);
+  color: #ff8585;
+  font-size: 13px;
+}
+
+
+/* Date of Birth Calendar */
+
+.registration-date-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.registration-date-wrapper input[type="date"] {
+  width: 100%;
+  padding-right: 44px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.registration-date-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+  filter: invert(1);
+}
+
+.registration-date-button {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+  padding: 0;
+
+  color: #d9a441;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.registration-date-button:hover {
+  color: #f0c66b;
+  background: rgba(217, 164, 65, 0.12);
+}
+
+.registration-date-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.registration-hint {
+  color: #aaa0a7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.registration-hint strong {
+  color: #e6b94e;
+  overflow-wrap: anywhere;
+}
+
+.registration-success {
+  margin: 0 0 16px;
+  color: #75d69a;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.registration-error {
+  overflow-wrap: anywhere;
+}
+
+.registration-progress {
+  gap: 4px;
+}
+
+.registration-progress-step {
+  flex: 1;
+  min-width: 0;
+}
+
+.registration-progress-line {
+  flex-shrink: 0;
+}
+
+
+/* Email OTP Back and Resend buttons */
+
+.registration-form .registration-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.registration-form .registration-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Back button */
+.registration-form .registration-back-button {
+  color: #f2d17b;
+  background: transparent;
+  border: 1px solid rgba(222, 177, 76, 0.55);
+}
+
+.registration-form .registration-back-button:hover:not(:disabled) {
+  color: #171014;
+  background: #e3b64e;
+  border-color: #e3b64e;
+}
+
+/* Resend OTP button */
+.registration-form .registration-resend-button {
+  color: #171014;
+  background: linear-gradient(110deg, #d6a13b, #f2d477);
+  border: 1px solid transparent;
+  box-shadow: 0 5px 16px rgba(218, 171, 66, 0.14);
+}
+
+.registration-form .registration-resend-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #e6b54e, #ffe08b);
+  transform: translateY(-1px);
+}
+
+/* Disabled state */
+.registration-form .registration-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .registration-form .registration-actions {
+    gap: 10px;
+  }
+
+  .registration-form .registration-actions button {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}
+
+
+/* =================================
+   DATE PICKER - KIOXIA GOLD THEME
+================================= */
+
+.registration-field input[type="date"] {
+  color-scheme: dark !important;
+  cursor: pointer;
+}
+
+/* Chrome / Edge Calendar Icon */
+.registration-field input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) saturate(100%)
+    invert(77%) sepia(29%) saturate(620%)
+    hue-rotate(2deg) brightness(91%) contrast(88%) !important;
+
+  opacity: 1 !important;
+  cursor: pointer !important;
+  width: 19px;
+  height: 19px;
+  margin-left: 8px;
+}
+
+/* Hover Effect */
+.registration-field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: brightness(0) saturate(100%)
+    invert(85%) sepia(35%) saturate(750%)
+    hue-rotate(3deg) brightness(100%) contrast(95%) !important;
+}
+
+/* Date Text */
+.registration-field input[type="date"]::-webkit-datetime-edit {
+  color: #ffffff;
+}
+
+.registration-field input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  color: #ffffff;
+}

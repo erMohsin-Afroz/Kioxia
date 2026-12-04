@@ -1,0 +1,366 @@
+
+/* =========================================
+   EVENT TIMER SETTINGS - LIGHT THEME
+========================================= */
+
+.event-timer-settings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #34313f;
+}
+
+/* Page Heading */
+
+.event-timer-settings-heading {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.event-timer-eyebrow {
+  margin: 0 0 9px;
+  color: #b18a43;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.event-timer-settings .event-timer-settings-heading h2 {
+  margin: 0;
+  color: #292633 !important;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 1;
+}
+
+.event-timer-settings-heading > div > p:last-child {
+  margin: 9px 0 0;
+  color: #777482;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Refresh Button */
+
+.event-timer-refresh {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid #e3d6b9;
+  border-radius: 9px;
+  background: #fff;
+  color: #96702f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.event-timer-refresh:hover:not(:disabled) {
+  background: #fbf6eb;
+  border-color: #c9a45c;
+}
+
+.event-timer-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Main Configuration Card */
+
+.event-timer-settings-card {
+  width: 100%;
+  max-width: 100%;
+  padding: 28px;
+  border: 1px solid #e9e6ed;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 22px rgba(35, 30, 50, 0.05);
+}
+
+/* Card Header */
+
+.event-timer-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid #eeeaf0;
+}
+
+.event-timer-card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #fbf4e6;
+  color: #ad843b;
+}
+
+.event-timer-card-heading h3 {
+  margin: 0;
+  color: #302d3a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.event-timer-card-heading p {
+  margin: 6px 0 0;
+  color: #85818e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Date and Time Fields */
+
+.event-timer-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.event-timer-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-timer-field > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #403c49;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.event-timer-field > span svg {
+  color: #b18a43;
+}
+
+.event-timer-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dedbe4;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #34313f;
+  color-scheme: light;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-timer-field input:hover {
+  border-color: #c9b98f;
+}
+
+.event-timer-field input:focus {
+  border-color: #c9a45c;
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.13);
+}
+
+/* Event Preview */
+
+.event-timer-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 19px 20px;
+  border: 1px solid #eadfc6;
+  border-radius: 10px;
+  background: #fdfaf3;
+}
+
+.event-timer-preview-label {
+  color: #a27b35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.event-timer-preview strong {
+  color: #302d3a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.event-timer-preview > span:last-child {
+  color: #777482;
+  font-size: 14px;
+}
+
+/* Error and Success Alerts */
+
+.event-timer-alert {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.event-timer-alert.error {
+  border: 1px solid #f2caca;
+  background: #fff1f1;
+  color: #b54747;
+}
+
+.event-timer-alert.success {
+  border: 1px solid #c9ead8;
+  background: #effaf3;
+  color: #34845a;
+}
+
+/* Loading State */
+
+.event-timer-state {
+  padding: 40px 10px;
+  color: #777482;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Card Footer */
+
+.event-timer-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 27px;
+  padding-top: 22px;
+  border-top: 1px solid #eeeaf0;
+}
+
+.event-timer-form-footer p {
+  max-width: 430px;
+  margin: 0;
+  color: #85818e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Save Button */
+
+.event-timer-save {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 21px;
+  border: 1px solid #c9a45c;
+  border-radius: 9px;
+  background: #d9b66d;
+  color: #302613;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.event-timer-save:hover:not(:disabled) {
+  background: #c9a45c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(177, 138, 67, 0.18);
+}
+
+.event-timer-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .event-timer-settings-heading {
+    align-items: flex-start;
+  }
+
+  .event-timer-settings .event-timer-settings-heading h2 {
+    font-size: 23px;
+  }
+
+  .event-timer-settings-card {
+    padding: 22px;
+  }
+
+  .event-timer-fields {
+    gap: 17px;
+  }
+}
+
+@media (max-width: 650px) {
+  .event-timer-settings-heading {
+    flex-direction: column;
+  }
+
+  .event-timer-refresh {
+    align-self: flex-start;
+  }
+
+  .event-timer-settings-card {
+    padding: 19px;
+  }
+
+  .event-timer-card-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .event-timer-card-heading h3 {
+    font-size: 15px;
+  }
+
+  .event-timer-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .event-timer-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .event-timer-form-footer p {
+    max-width: 100%;
+  }
+
+  .event-timer-save {
+    width: 100%;
+  }
+
+  .event-timer-preview strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .event-timer-settings-card {
+    padding: 15px;
+  }
+
+  .event-timer-card-icon {
+    width: 42px;
+    height: 42px;
+  }
+}

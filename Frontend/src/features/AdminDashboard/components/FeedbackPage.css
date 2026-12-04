@@ -1,0 +1,814 @@
+
+/* ============================================
+   ADMIN FEEDBACK PAGE
+============================================ */
+
+.admin-feedback-page {
+  width: 100%;
+  min-width: 0;
+  color: #302d3a;
+}
+
+/* ============================================
+   PAGE HEADING
+============================================ */
+
+.admin-feedback-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.admin-feedback-heading h2 {
+  margin: 0 0 6px;
+  color: #282532;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.admin-feedback-heading p,
+.admin-feedback-panel-header p {
+  margin: 0;
+  color: #92909c;
+  font-size: 12px;
+}
+
+.admin-feedback-refresh {
+  padding: 11px 17px;
+  color: #76551f;
+  background: #fbf4e6;
+  border: 1px solid #ead9b7;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-feedback-refresh:hover {
+  background: #f5ead2;
+}
+
+.admin-feedback-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   SUMMARY CARDS
+============================================ */
+
+.admin-feedback-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.admin-feedback-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 106px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eeedf1;
+  border-radius: 13px;
+}
+
+.admin-feedback-stat-icon {
+  display: grid;
+  flex: 0 0 46px;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: #88672e;
+  background: #fbf4e6;
+  border-radius: 11px;
+}
+
+.admin-feedback-stat-icon.rating {
+  color: #b1842f;
+  background: #fff7df;
+}
+
+.admin-feedback-stat div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-feedback-stat small {
+  color: #898693;
+  font-size: 12px;
+}
+
+.admin-feedback-stat strong {
+  color: #292633;
+  font-size: 23px;
+  font-weight: 650;
+}
+
+/* ============================================
+   MAIN PANEL
+============================================ */
+
+.admin-feedback-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #eeedf1;
+  border-radius: 13px;
+}
+
+.admin-feedback-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-feedback-panel-header h3 {
+  margin: 0 0 7px;
+  color: #302d3a;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.admin-feedback-count {
+  padding: 9px 13px;
+  color: #82632c;
+  background: #fbf4e6;
+  border-radius: 18px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* ============================================
+   SEARCH AND FILTERS
+============================================ */
+
+.admin-feedback-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 24px 0;
+}
+
+.admin-feedback-search,
+.admin-feedback-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 13px;
+  color: #898693;
+  background: #fff;
+  border: 1px solid #e9e7ed;
+  border-radius: 9px;
+  transition: border-color 0.2s ease;
+}
+
+.admin-feedback-search:focus-within,
+.admin-feedback-filter:focus-within {
+  border-color: #d5b46e;
+}
+
+.admin-feedback-search {
+  flex: 1 1 280px;
+}
+
+.admin-feedback-search input,
+.admin-feedback-filter select {
+  width: 100%;
+  min-width: 0;
+  color: #4b4855;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.admin-feedback-search input::placeholder {
+  color: #aaa7b0;
+}
+
+.admin-feedback-filter {
+  flex: 0 1 180px;
+}
+
+.admin-feedback-filter select {
+  cursor: pointer;
+}
+
+.admin-feedback-search button {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  color: #77727e;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.admin-feedback-clear {
+  padding: 9px 11px;
+  color: #9a6b22;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ============================================
+   ERROR MESSAGE
+============================================ */
+
+.admin-feedback-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 13px;
+  color: #b54755;
+  background: #fff0f1;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.admin-feedback-error button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ============================================
+   FEEDBACK TABLE
+============================================ */
+
+.admin-feedback-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dedbe3 transparent;
+}
+
+.admin-feedback-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-feedback-table thead {
+  background: #faf9fc;
+}
+
+.admin-feedback-table th {
+  padding: 15px 13px;
+  color: #898693;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  white-space: nowrap;
+}
+
+.admin-feedback-table td {
+  padding: 14px 13px;
+  color: #686574;
+  border-bottom: 1px solid #f0eff3;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-feedback-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-feedback-table tbody tr:hover {
+  background: #fffefa;
+}
+
+/* User column */
+
+.feedback-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #34313f;
+}
+
+.feedback-user-cell strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.feedback-avatar {
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #88672e;
+  background: #f8edcf;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Category */
+
+.admin-feedback-category {
+  display: inline-block;
+  padding: 6px 11px;
+  color: #785b2a;
+  background: #fbf5e9;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Rating */
+
+.feedback-table-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d2a337;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.feedback-table-rating small {
+  color: #777482;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* Actions */
+
+.feedback-actions-heading {
+  text-align: center !important;
+}
+
+.feedback-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.feedback-table-actions button {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.feedback-table-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.feedback-action-view {
+  color: #4268a8;
+  background: #edf3ff;
+}
+
+.feedback-action-view:hover {
+  background: #dce8ff;
+}
+
+.feedback-action-delete {
+  color: #c64d4d;
+  background: #fff0f0;
+}
+
+.feedback-action-delete:hover {
+  background: #ffe0e0;
+}
+
+/* Loading and empty state */
+
+.admin-feedback-table-state {
+  height: 190px;
+  color: #92909c !important;
+  text-align: center;
+  white-space: normal !important;
+}
+
+.admin-feedback-table-state > * {
+  display: block;
+  margin: 8px auto;
+}
+
+.admin-feedback-table-state strong {
+  color: #555260;
+}
+
+.admin-feedback-table-state p {
+  margin: 7px 0 0;
+  font-size: 11px;
+}
+
+/* ============================================
+   PAGINATION
+============================================ */
+
+.admin-feedback-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #f0eff3;
+  color: #898693;
+  font-size: 11px;
+}
+
+.admin-feedback-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.admin-feedback-pagination button {
+  padding: 9px 12px;
+  color: #6b6674;
+  background: #fff;
+  border: 1px solid #e9e7ed;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-feedback-pagination button:hover:not(:disabled) {
+  background: #faf9fc;
+}
+
+.admin-feedback-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-feedback-pagination > div > span {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  color: #795b28;
+  background: #e4b044;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* ============================================
+   FEEDBACK DETAILS MODAL
+============================================ */
+
+.feedback-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 15, 25, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.feedback-details-modal {
+  width: min(100%, 800px);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #eeedf1;
+  border-radius: 17px;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal header */
+
+.feedback-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #eeedf1;
+}
+
+.feedback-modal-header h3 {
+  margin: 0 0 7px;
+  color: #302d3a;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.feedback-modal-header p {
+  margin: 0;
+  color: #92909c;
+  font-size: 12px;
+}
+
+.feedback-modal-header > button {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  color: #777482;
+  background: #f5f6fa;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* Modal content */
+
+.feedback-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-top: 22px;
+}
+
+/* User profile */
+
+.feedback-details-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.feedback-details-avatar {
+  display: grid;
+  flex: 0 0 60px;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: #88672e;
+  background: #f8edcf;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.feedback-details-profile h4 {
+  margin: 0 0 7px;
+  color: #34313f;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.feedback-details-profile div > span {
+  color: #85818e;
+  font-size: 12px;
+}
+
+/* Detail sections */
+
+.feedback-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.feedback-detail-section > h4 {
+  margin: 0;
+  padding-bottom: 12px;
+  color: #383543;
+  border-bottom: 1px solid #eeedf1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.feedback-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 25px;
+}
+
+.feedback-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.feedback-detail-grid small {
+  color: #92909c;
+  font-size: 11px;
+}
+
+.feedback-detail-grid strong {
+  overflow-wrap: anywhere;
+  color: #383543;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.feedback-modal-rating {
+  color: #d2a337 !important;
+}
+
+/* Complete feedback message */
+
+.feedback-full-message {
+  min-height: 90px;
+  padding: 16px;
+  color: #5e5a68;
+  background: #faf9fc;
+  border: 1px solid #eeedf1;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   DELETE CONFIRMATION MODAL
+============================================ */
+
+.feedback-delete-modal {
+  width: min(100%, 440px);
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #eeedf1;
+  border-radius: 16px;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.feedback-delete-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 17px;
+  color: #c64d4d;
+  background: #fff0f0;
+  border-radius: 50%;
+}
+
+.feedback-delete-modal h3 {
+  margin: 0 0 11px;
+  color: #34313f;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.feedback-delete-modal > p {
+  color: #777482;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.feedback-delete-modal > p strong {
+  color: #34313f;
+}
+
+.feedback-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.feedback-delete-actions button {
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feedback-delete-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.feedback-cancel-button {
+  color: #555260;
+  background: #fff;
+  border: 1px solid #e9e7ed;
+}
+
+.feedback-confirm-delete {
+  color: #fff;
+  background: #c64d4d;
+  border: 1px solid #c64d4d;
+}
+
+.feedback-confirm-delete:hover:not(:disabled) {
+  background: #ad3c3c;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 900px) {
+  .admin-feedback-panel {
+    padding: 18px;
+  }
+
+  .admin-feedback-table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-feedback-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-feedback-heading {
+    align-items: flex-start;
+  }
+
+  .admin-feedback-stat {
+    min-height: 90px;
+    padding: 16px;
+  }
+
+  .admin-feedback-panel {
+    padding: 15px;
+  }
+
+  .admin-feedback-panel-header {
+    align-items: flex-start;
+  }
+
+  .admin-feedback-toolbar {
+    gap: 9px;
+  }
+
+  .admin-feedback-search {
+    flex-basis: 100%;
+  }
+
+  .admin-feedback-filter {
+    flex: 1 1 130px;
+  }
+
+  .admin-feedback-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .feedback-details-modal {
+    padding: 19px;
+  }
+
+  .feedback-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .feedback-delete-modal {
+    padding: 22px;
+  }
+
+  .feedback-delete-actions {
+    flex-direction: column-reverse;
+  }
+
+  .feedback-delete-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-feedback-heading h2 {
+    font-size: 19px;
+  }
+
+  .admin-feedback-count {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .feedback-modal-backdrop {
+    padding: 10px;
+  }
+}
