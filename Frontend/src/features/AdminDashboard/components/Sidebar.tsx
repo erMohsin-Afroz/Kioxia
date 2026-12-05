@@ -84,13 +84,11 @@ const Sidebar: React.FC<SidebarProps> = ({
             onClose();
           }}
         >
-          <span>↗</span>
-          View Public Site
+          <span>↗</span>View Public Site
         </button>
 
         <div className="dashboard-sidebar-footer">
-          <span className="dashboard-footer-dot" />
-          Admin Portal
+          <span className="dashboard-footer-dot" />Admin Portal
         </div>
       </div>
     </aside>

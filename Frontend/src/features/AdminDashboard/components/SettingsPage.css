@@ -61,7 +61,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
 
@@ -105,7 +105,7 @@
   flex-shrink: 0;
   border-radius: 12px;
   background: #fbf4e6;
-  color: #ad843b;
+  color: #76551f;
 }
 
 .event-timer-card-heading h3 {
@@ -225,7 +225,7 @@
 .event-timer-alert.success {
   border: 1px solid #c9ead8;
   background: #effaf3;
-  color: #34845a;
+  color: #76551f;
 }
 
 /* Loading State */
@@ -274,7 +274,7 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .event-timer-save:hover:not(:disabled) {
