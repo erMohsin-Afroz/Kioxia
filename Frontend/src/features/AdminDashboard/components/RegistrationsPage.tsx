@@ -1,11 +1,18 @@
 
 import React, { useEffect, useState } from "react";
-import { Eye, Trash2, Search, X } from "lucide-react";
+import {
+  Eye,
+  Trash2,
+  Search,
+  X,
+  Upload,
+} from "lucide-react";
 
 import {
   getRegisteredUsers,
   getRegisteredUserDetails,
   deleteRegisteredUser,
+  exportRegisteredUsersCsv,
 } from "../services/registrationService";
 
 import type {
@@ -64,6 +71,10 @@ const RegistrationsPage: React.FC = () => {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
+  // CSV Export states
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+
   // Fetch users whenever page, search or refresh changes.
   useEffect(() => {
     const controller = new AbortController();
@@ -108,6 +119,44 @@ const RegistrationsPage: React.FC = () => {
   const handleSearch = (value: string) => {
     setSearch(value);
     setPage(1);
+  };
+
+  // Export registered users as CSV.
+  const handleExportCsv = async () => {
+    if (exporting) return;
+
+    try {
+      setExporting(true);
+      setExportError(null);
+
+      const blob = await exportRegisteredUsersCsv(search);
+
+      const downloadUrl = window.URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = downloadUrl;
+      link.download = `KIOXIA_KONNECT_Registrations_${new Date()
+        .toISOString()
+        .slice(0, 10)}.csv`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // Release the temporary object URL after download starts.
+      window.setTimeout(() => {
+        window.URL.revokeObjectURL(downloadUrl);
+      }, 1000);
+    } catch (err) {
+      setExportError(
+        err instanceof Error
+          ? err.message
+          : "Unable to export registered users.",
+      );
+    } finally {
+      setExporting(false);
+    }
   };
 
   const handleViewUser = async (userId: string) => {
@@ -201,6 +250,7 @@ const RegistrationsPage: React.FC = () => {
           </span>
         </div>
 
+        {/* Search and CSV Export Toolbar */}
         <div className="registrations-toolbar">
           <div className="registrations-search">
             <Search size={18} />
@@ -223,7 +273,25 @@ const RegistrationsPage: React.FC = () => {
               </button>
             )}
           </div>
+
+          <button
+            type="button"
+            className="registration-export-button"
+            onClick={() => void handleExportCsv()}
+            disabled={exporting}
+            aria-label="Export registered users as CSV"
+          >
+            <Upload size={16} />
+
+            {exporting ? "Exporting..." : "Export CSV"}
+          </button>
         </div>
+
+        {exportError && (
+          <div className="registrations-error">
+            {exportError}
+          </div>
+        )}
 
         {error && (
           <div className="registrations-error">
@@ -258,6 +326,7 @@ const RegistrationsPage: React.FC = () => {
                   <td colSpan={6} className="registrations-state">
                     <span className="registrations-empty-icon">♙</span>
                     <strong>No registered users found</strong>
+
                     <p>
                       {search
                         ? "Try another name, email or mobile number."
@@ -273,6 +342,7 @@ const RegistrationsPage: React.FC = () => {
                         <span className="registration-avatar">
                           {user.name.charAt(0).toUpperCase()}
                         </span>
+
                         <strong>{user.name}</strong>
                       </div>
                     </td>
@@ -398,6 +468,7 @@ const RegistrationsPage: React.FC = () => {
 
                   <div>
                     <h4>{selectedUser.name}</h4>
+
                     <span className="registration-status">
                       <span />
                       {selectedUser.registrationStatus}
@@ -421,7 +492,9 @@ const RegistrationsPage: React.FC = () => {
 
                     <div>
                       <small>Date of Birth</small>
-                      <strong>{formatDate(selectedUser.dateOfBirth)}</strong>
+                      <strong>
+                        {formatDate(selectedUser.dateOfBirth)}
+                      </strong>
                     </div>
 
                     <div>
@@ -459,7 +532,9 @@ const RegistrationsPage: React.FC = () => {
                       </strong>
 
                       {selectedUser.address.addressLine2 && (
-                        <span>{selectedUser.address.addressLine2}</span>
+                        <span>
+                          {selectedUser.address.addressLine2}
+                        </span>
                       )}
 
                       {selectedUser.address.landmark && (

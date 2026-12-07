@@ -366,3 +366,61 @@ export const permanentlyDeleteAdminFeedback = async (
     },
   });
 };
+
+
+// -----------------------------------------------------
+// EXPORT ALL REGISTERED USERS FOR CSV
+// -----------------------------------------------------
+
+interface ExportAdminUsersInput {
+  search: string;
+}
+
+export const getAdminUsersExportRecords = async ({
+  search,
+}: ExportAdminUsersInput) => {
+  const where = {
+    ...completedUserWhere,
+    ...(search
+      ? {
+          OR: [
+            { name: { contains: search } },
+            { email: { contains: search } },
+            { mobile: { contains: search } },
+          ],
+        }
+      : {}),
+  };
+
+  return prisma.user.findMany({
+    where,
+    orderBy: {
+      createdAt: "desc",
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      mobile: true,
+      age: true,
+      dateOfBirth: true,
+      gender: true,
+      role: true,
+      registrationStatus: true,
+      emailVerifiedAt: true,
+      createdAt: true,
+
+      address: {
+        select: {
+          addressLine1: true,
+          addressLine2: true,
+          landmark: true,
+          city: true,
+          state: true,
+          postalCode: true,
+          country: true,
+        },
+      },
+    },
+  });
+};

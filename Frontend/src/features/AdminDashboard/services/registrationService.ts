@@ -143,3 +143,45 @@ export const deleteRegisteredUser = async (
     deletedUserId: string;
   }>(response);
 };
+
+
+export const exportRegisteredUsersCsv = async (
+  search: string,
+): Promise<Blob> => {
+  const params = new URLSearchParams();
+
+  if (search.trim()) {
+    params.set("search", search.trim());
+  }
+
+  const query = params.toString();
+
+  const response = await fetch(
+    `${API_BASE_URL}/admin/users/export${query ? `?${query}` : ""}`,
+    {
+      method: "GET",
+      credentials: "include",
+      headers: {
+        Accept: "text/csv",
+      },
+    },
+  );
+
+  if (!response.ok) {
+    let message = "Unable to export registered users.";
+
+    try {
+      const result = await response.json() as {
+        message?: string;
+      };
+
+      message = result.message || message;
+    } catch {
+      // Keep the default error message.
+    }
+
+    throw new Error(message);
+  }
+
+  return response.blob();
+};

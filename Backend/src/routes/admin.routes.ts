@@ -3,6 +3,7 @@ import { Router } from "express";
 import {
   getAdminDashboard,
   getAdminUsers,
+  exportAdminUsersCsv,
   getAdminUserDetails,
   getAdminFeedback,
   deleteAdminUser,
@@ -35,6 +36,8 @@ router.get("/dashboard", getAdminDashboard);
 
 // Registered users
 router.get("/users", getAdminUsers);
+
+router.get("/users/export", exportAdminUsersCsv);
 
 // User details
 router.get("/users/:id", getAdminUserDetails);

@@ -9,6 +9,7 @@ import {
 
 import {
   getAdminUsersRecords,
+  getAdminUsersExportRecords,
   getAdminUserRecordById,
   getAdminFeedbackRecords,
   permanentlyDeleteAdminUser,
@@ -101,6 +102,113 @@ export const getAdminUsers = async (
     },
   });
 };
+
+
+// -----------------------------------------------------
+// EXPORT ALL REGISTERED USERS AS CSV
+// GET /api/v1/admin/users/export
+// -----------------------------------------------------
+
+const escapeCsvCell = (value: unknown): string => {
+  let cell = value === null || value === undefined
+    ? ""
+    : String(value);
+
+  // Prevent spreadsheet formula injection.
+  if (/^[\s]*[=+\-@]/.test(cell)) {
+    cell = `'${cell}`;
+  }
+
+  // Escape double quotes and wrap the value.
+  return `"${cell.replace(/"/g, '""')}"`;
+};
+
+export const exportAdminUsersCsv = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const search =
+    typeof req.query.search === "string"
+      ? req.query.search.trim().slice(0, 100)
+      : "";
+
+  const users = await getAdminUsersExportRecords({
+    search,
+  });
+
+  const headers = [
+    "User ID",
+    "Name",
+    "Email",
+    "Mobile",
+    "Age",
+    "Date of Birth",
+    "Gender",
+    "Address Line 1",
+    "Address Line 2",
+    "Landmark",
+    "City",
+    "State",
+    "Postal Code",
+    "Country",
+    "Role",
+    "Registration Status",
+    "Email Verified At",
+    "Registered On",
+  ];
+
+  const rows = users.map((user) => {
+    const address = user.address;
+
+    return [
+      user.id,
+      user.name,
+      user.email,
+      user.mobile,
+      user.age,
+      user.dateOfBirth.toISOString(),
+      user.gender,
+      address?.addressLine1 ?? "",
+      address?.addressLine2 ?? "",
+      address?.landmark ?? "",
+      address?.city ?? "",
+      address?.state ?? "",
+      address?.postalCode ?? "",
+      address?.country ?? "",
+      user.role,
+      user.registrationStatus,
+      user.emailVerifiedAt?.toISOString() ?? "",
+      user.createdAt.toISOString(),
+    ];
+  });
+
+  const csvContent = [
+    headers.map(escapeCsvCell).join(","),
+    ...rows.map((row) =>
+      row.map(escapeCsvCell).join(","),
+    ),
+  ].join("\r\n");
+
+  // UTF-8 BOM for Microsoft Excel compatibility.
+  const csvWithBom = "\uFEFF" + csvContent;
+
+  const date = new Date().toISOString().slice(0, 10);
+
+  res.setHeader(
+    "Content-Type",
+    "text/csv; charset=utf-8",
+  );
+
+  res.setHeader(
+    "Content-Disposition",
+    `attachment; filename="KIOXIA_KONNECT_Registrations_${date}.csv"`,
+  );
+
+  res.setHeader("Cache-Control", "no-store");
+
+  res.status(200).send(csvWithBom);
+};
+
 
 // -----------------------------------------------------
 // REGISTERED USER DETAILS

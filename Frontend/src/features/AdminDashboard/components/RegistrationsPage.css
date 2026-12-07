@@ -651,3 +651,56 @@
     width: 100%;
   }
 }
+
+
+.registrations-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 0 15px;
+}
+
+.registration-export-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  color: #fff;
+  background: var(--dashboard-gold);
+  border: 1px solid var(--dashboard-gold);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.registration-export-button:hover:not(:disabled) {
+  background: #bd8d32;
+}
+
+.registration-export-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .registrations-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .registrations-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .registration-export-button {
+    width: 100%;
+  }
+}
+
