@@ -6,6 +6,7 @@ import DashboardHeader from "../components/Header";
 import StatCard from "../components/StatCard";
 import RegistrationTable from "../components/RegistrationTable";
 import RegistrationsPage from "../components/RegistrationsPage";
+import GuestListPage from "../components/GuestListPage";
 import FeedbackPage from "../components/FeedbackPage";
 import SettingsPage from "../components/SettingsPage";
 
@@ -124,10 +125,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     ...registrationDays.map((day) => day.count),
   );
 
-  const pageTitle =
-    activeItem === "Dashboard"
-      ? "Dashboard"
-      : activeItem;
+  const pageTitle = activeItem;
 
   return (
     <div className="admin-dashboard">
@@ -212,7 +210,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             className="dashboard-bar-item"
                             key={day.date}
                           >
-                            {/* Bar area and dynamically positioned count */}
                             <div className="dashboard-bar-area">
                               <strong
                                 className="dashboard-bar-count"
@@ -367,6 +364,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </>
           ) : activeItem === "Registrations" ? (
             <RegistrationsPage />
+          ) : activeItem === "Guest List" ? (
+            <GuestListPage />
           ) : activeItem === "Feedback" ? (
             <FeedbackPage />
           ) : activeItem === "Settings" ? (

@@ -404,7 +404,8 @@ export const ModelName = {
   EmailOtp: 'EmailOtp',
   TrustedDevice: 'TrustedDevice',
   AdminInvitation: 'AdminInvitation',
-  EventSetting: 'EventSetting'
+  EventSetting: 'EventSetting',
+  GuestInvitation: 'GuestInvitation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "address" | "session" | "feedback" | "emailOtp" | "trustedDevice" | "adminInvitation" | "eventSetting"
+    modelProps: "user" | "address" | "session" | "feedback" | "emailOtp" | "trustedDevice" | "adminInvitation" | "eventSetting" | "guestInvitation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1016,6 +1017,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GuestInvitation: {
+      payload: Prisma.$GuestInvitationPayload<ExtArgs>
+      fields: Prisma.GuestInvitationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GuestInvitationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GuestInvitationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>
+        }
+        findFirst: {
+          args: Prisma.GuestInvitationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GuestInvitationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>
+        }
+        findMany: {
+          args: Prisma.GuestInvitationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>[]
+        }
+        create: {
+          args: Prisma.GuestInvitationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>
+        }
+        createMany: {
+          args: Prisma.GuestInvitationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GuestInvitationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>[]
+        }
+        delete: {
+          args: Prisma.GuestInvitationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>
+        }
+        update: {
+          args: Prisma.GuestInvitationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>
+        }
+        deleteMany: {
+          args: Prisma.GuestInvitationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GuestInvitationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GuestInvitationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>[]
+        }
+        upsert: {
+          args: Prisma.GuestInvitationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuestInvitationPayload>
+        }
+        aggregate: {
+          args: Prisma.GuestInvitationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGuestInvitation>
+        }
+        groupBy: {
+          args: Prisma.GuestInvitationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GuestInvitationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GuestInvitationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GuestInvitationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1169,6 +1244,36 @@ export const EventSettingScalarFieldEnum = {
 } as const
 
 export type EventSettingScalarFieldEnum = (typeof EventSettingScalarFieldEnum)[keyof typeof EventSettingScalarFieldEnum]
+
+
+export const GuestInvitationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  mobile: 'mobile',
+  email: 'email',
+  age: 'age',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  addressLine1: 'addressLine1',
+  addressLine2: 'addressLine2',
+  landmark: 'landmark',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  status: 'status',
+  claimedUserId: 'claimedUserId',
+  registeredAt: 'registeredAt',
+  otpCodeHash: 'otpCodeHash',
+  otpExpiresAt: 'otpExpiresAt',
+  otpAttempts: 'otpAttempts',
+  otpVerifiedAt: 'otpVerifiedAt',
+  otpLastSentAt: 'otpLastSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GuestInvitationScalarFieldEnum = (typeof GuestInvitationScalarFieldEnum)[keyof typeof GuestInvitationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1379,6 +1484,7 @@ export type GlobalOmitConfig = {
   trustedDevice?: Prisma.TrustedDeviceOmit
   adminInvitation?: Prisma.AdminInvitationOmit
   eventSetting?: Prisma.EventSettingOmit
+  guestInvitation?: Prisma.GuestInvitationOmit
 }
 
 /* Types for Logging */

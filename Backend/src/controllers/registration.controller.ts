@@ -13,6 +13,11 @@ import {
   markRegistrationEmailVerified,
 } from "../repositories/registration.repository.js";
 
+import {
+  findGuestByClaimedUserId,
+  markGuestOtpVerified,
+} from "../repositories/guest.repository.js";
+
 import { requestOtp, verifyOtp } from "../services/otp.service.js";
 import { AppError } from "../utils/app-error.js";
 
@@ -24,11 +29,10 @@ import {
 } from "../utils/token.util.js";
 
 import { setSessionCookie } from "../middleware/auth.middleware.js";
+import { normalizeEmail } from "../schemas/common.schema.js";
 
 const normalizeMobile = (mobile: string): string =>
   mobile.replace(/[\s-]/g, "");
-
-import { normalizeEmail } from "../schemas/common.schema.js";
 
 const handleRegistrationError = (error: unknown): never => {
   if (
@@ -85,6 +89,11 @@ const handleRegistrationError = (error: unknown): never => {
 
   throw error;
 };
+
+// -----------------------------------------------------
+// REGISTER PERSONAL DETAILS
+// Existing public registration flow remains unchanged.
+// -----------------------------------------------------
 
 export const registerPersonalDetails = async (
   req: Request,
@@ -163,6 +172,12 @@ export const registerPersonalDetails = async (
   }
 };
 
+// -----------------------------------------------------
+// VERIFY REGISTRATION EMAIL OTP
+// Supports both normal users and invited guests.
+// Guest details are returned only after OTP verification.
+// -----------------------------------------------------
+
 export const verifyRegistrationEmailOtp = async (
   req: Request,
   res: Response,
@@ -216,6 +231,13 @@ export const verifyRegistrationEmailOtp = async (
     }
   }
 
+  // If this user belongs to an invited guest,
+  // mark the guest invitation as OTP verified.
+  await markGuestOtpVerified(userId);
+
+  // Fetch guest details only after email verification.
+  const guestInvitation = await findGuestByClaimedUserId(userId);
+
   res.setHeader("Cache-Control", "no-store");
 
   res.status(200).json({
@@ -225,9 +247,35 @@ export const verifyRegistrationEmailOtp = async (
       emailVerified: true,
       role: user.role,
       nextStep: "ADDRESS_DETAILS",
+
+      // Normal registration receives null.
+      // Invited guest receives prefilled details.
+      guestPrefill: guestInvitation
+        ? {
+            name: guestInvitation.name,
+            mobile: guestInvitation.mobile,
+            email: guestInvitation.email,
+            age: guestInvitation.age,
+            dateOfBirth: guestInvitation.dateOfBirth,
+            gender: guestInvitation.gender,
+            address: {
+              addressLine1: guestInvitation.addressLine1,
+              addressLine2: guestInvitation.addressLine2,
+              landmark: guestInvitation.landmark,
+              city: guestInvitation.city,
+              state: guestInvitation.state,
+              postalCode: guestInvitation.postalCode,
+              country: guestInvitation.country,
+            },
+          }
+        : null,
     },
   });
 };
+
+// -----------------------------------------------------
+// RESEND REGISTRATION EMAIL OTP
+// -----------------------------------------------------
 
 export const resendRegistrationEmailOtp = async (
   _req: Request,
@@ -265,6 +313,11 @@ export const resendRegistrationEmailOtp = async (
     message: "A new verification OTP has been sent to your email.",
   });
 };
+
+// -----------------------------------------------------
+// COMPLETE REGISTRATION
+// Updates guest invitation status when applicable.
+// -----------------------------------------------------
 
 export const completeRegistration = async (
   req: Request,
@@ -314,6 +367,20 @@ export const completeRegistration = async (
           },
         });
 
+        // Mark the linked guest invitation as REGISTERED.
+        // Normal users will not have a matching guest record.
+        await tx.guestInvitation.updateMany({
+          where: {
+            claimedUserId: userId,
+            status: "INVITED",
+            otpVerifiedAt: { not: null },
+          },
+          data: {
+            status: "REGISTERED",
+            registeredAt: new Date(),
+          },
+        });
+
         await tx.session.create({
           data: {
             tokenHash: hashToken(rawSessionToken),
@@ -351,6 +418,11 @@ export const completeRegistration = async (
     handleRegistrationError(error);
   }
 };
+
+// -----------------------------------------------------
+// RESUME REGISTRATION
+// Existing flow remains unchanged.
+// -----------------------------------------------------
 
 export const resumeRegistration = async (
   req: Request,

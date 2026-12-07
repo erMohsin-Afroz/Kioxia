@@ -58,7 +58,8 @@ export const ModelName = {
   EmailOtp: 'EmailOtp',
   TrustedDevice: 'TrustedDevice',
   AdminInvitation: 'AdminInvitation',
-  EventSetting: 'EventSetting'
+  EventSetting: 'EventSetting',
+  GuestInvitation: 'GuestInvitation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -191,6 +192,36 @@ export const EventSettingScalarFieldEnum = {
 } as const
 
 export type EventSettingScalarFieldEnum = (typeof EventSettingScalarFieldEnum)[keyof typeof EventSettingScalarFieldEnum]
+
+
+export const GuestInvitationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  mobile: 'mobile',
+  email: 'email',
+  age: 'age',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  addressLine1: 'addressLine1',
+  addressLine2: 'addressLine2',
+  landmark: 'landmark',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  status: 'status',
+  claimedUserId: 'claimedUserId',
+  registeredAt: 'registeredAt',
+  otpCodeHash: 'otpCodeHash',
+  otpExpiresAt: 'otpExpiresAt',
+  otpAttempts: 'otpAttempts',
+  otpVerifiedAt: 'otpVerifiedAt',
+  otpLastSentAt: 'otpLastSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GuestInvitationScalarFieldEnum = (typeof GuestInvitationScalarFieldEnum)[keyof typeof GuestInvitationScalarFieldEnum]
 
 
 export const SortOrder = {

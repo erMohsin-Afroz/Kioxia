@@ -10,6 +10,10 @@ import {
 } from "../controllers/registration.controller.js";
 
 import {
+  startGuestRegistration,
+} from "../controllers/guest-registration.controller.js";
+
+import {
   authenticateRegistration,
   authenticateRegistrationToken,
 } from "../middleware/registration.middleware.js";
@@ -23,10 +27,25 @@ import {
 } from "../schemas/registration.schema.js";
 
 import { resumeRegistrationSchema } from "../schemas/auth.schema.js";
+import {
+  guestRegistrationStartSchema,
+} from "../schemas/guest-registration.schema.js";
 
 const router = Router();
 
-router.post("/register", validate(personalDetailsSchema), registerPersonalDetails);
+// Invited guest registration.
+router.post(
+  "/guest/register",
+  validate(guestRegistrationStartSchema),
+  startGuestRegistration,
+);
+
+// Existing public registration.
+router.post(
+  "/register",
+  validate(personalDetailsSchema),
+  registerPersonalDetails,
+);
 
 router.post(
   "/verify-registration-otp",

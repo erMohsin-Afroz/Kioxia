@@ -81,3 +81,8 @@ export type AdminInvitation = Prisma.AdminInvitationModel
  * 
  */
 export type EventSetting = Prisma.EventSettingModel
+/**
+ * Model GuestInvitation
+ * 
+ */
+export type GuestInvitation = Prisma.GuestInvitationModel
