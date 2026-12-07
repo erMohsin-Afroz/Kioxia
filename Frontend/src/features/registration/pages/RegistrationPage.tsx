@@ -14,9 +14,12 @@ import AddressDetailsForm, {
 
 import {
   registerPersonalDetails,
+  lookupGuestInvitation,
+  startGuestRegistration,
   verifyRegistrationOtp,
   resendRegistrationOtp,
   completeRegistration,
+  type GuestPrefill,
 } from "../services/registrationService";
 
 import "../Registration.css";
@@ -63,6 +66,11 @@ function RegistrationPage({
   const [addressDetails, setAddressDetails] =
     useState<AddressDetails>(initialAddressDetails);
 
+  const [isGuestRegistration, setIsGuestRegistration] =
+    useState(false);
+
+  const [guestMaskedEmail, setGuestMaskedEmail] = useState("");
+
   const [otp, setOtp] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
@@ -83,6 +91,21 @@ function RegistrationPage({
     return "Something went wrong. Please try again.";
   };
 
+  const handleGuestLookup = async (
+    name: string,
+    mobile: string,
+  ) => {
+    const result = await lookupGuestInvitation(name, mobile);
+
+    setIsGuestRegistration(result.invitationFound);
+    setGuestMaskedEmail(result.maskedEmail || "");
+
+    return {
+      invitationFound: result.invitationFound,
+      maskedEmail: result.maskedEmail,
+    };
+  };
+
   const handlePersonalDetailsContinue = async (
     data: PersonalDetails,
   ) => {
@@ -93,17 +116,66 @@ function RegistrationPage({
     try {
       setIsSubmitting(true);
 
-      await registerPersonalDetails(data);
+      if (isGuestRegistration) {
+        await startGuestRegistration(
+          data.name,
+          data.mobile,
+          data.password,
+        );
 
-      setCurrentStep(2);
-      setSuccessMessage(
-        "Verification OTP has been sent to your email address.",
-      );
+        setCurrentStep(2);
+        setSuccessMessage(
+          "Guest registration started. Verification OTP has been sent to your registered email address.",
+        );
+      } else {
+        await registerPersonalDetails(data);
+
+        setCurrentStep(2);
+        setSuccessMessage(
+          "Verification OTP has been sent to your email address.",
+        );
+      }
     } catch (error: unknown) {
       setError(getErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const normalizeGuestPrefill = (
+    prefill: GuestPrefill,
+  ): {
+    personal: PersonalDetails;
+    address: AddressDetails;
+  } => {
+    const dateOfBirth = prefill.dateOfBirth
+      ? prefill.dateOfBirth.slice(0, 10)
+      : "";
+
+    return {
+      personal: {
+        ...personalDetails,
+        name: prefill.name || personalDetails.name,
+        mobile: prefill.mobile || personalDetails.mobile,
+        email: prefill.email || personalDetails.email,
+        age:
+          prefill.age !== null && prefill.age !== undefined
+            ? String(prefill.age)
+            : personalDetails.age,
+        dateOfBirth,
+        gender: prefill.gender || personalDetails.gender,
+        role: "USER",
+      },
+      address: {
+        addressLine1: prefill.address?.addressLine1 ?? "",
+        addressLine2: prefill.address?.addressLine2 ?? "",
+        landmark: prefill.address?.landmark ?? "",
+        city: prefill.address?.city ?? "",
+        state: prefill.address?.state ?? "",
+        postalCode: prefill.address?.postalCode ?? "",
+        country: prefill.address?.country ?? "India",
+      },
+    };
   };
 
   const handleVerifyOtp = async (
@@ -121,11 +193,25 @@ function RegistrationPage({
     try {
       setIsSubmitting(true);
 
-      await verifyRegistrationOtp(otp);
+      const result = await verifyRegistrationOtp(otp);
+
+      if (isGuestRegistration && result.data?.guestPrefill) {
+        const prefill = normalizeGuestPrefill(
+          result.data.guestPrefill,
+        );
+
+        setPersonalDetails(prefill.personal);
+        setAddressDetails(prefill.address);
+
+        setSuccessMessage(
+          "Email verified successfully. Your invited personal and address details have been filled automatically.",
+        );
+      } else {
+        setSuccessMessage("Email verified successfully.");
+      }
 
       setCurrentStep(3);
       setOtp("");
-      setSuccessMessage("Email verified successfully.");
     } catch (error: unknown) {
       setError(getErrorMessage(error));
     } finally {
@@ -156,6 +242,7 @@ function RegistrationPage({
   ) => {
     setAddressDetails(data);
     setError("");
+    setSuccessMessage("");
 
     try {
       setIsSubmitting(true);
@@ -175,6 +262,10 @@ function RegistrationPage({
     2: "Verify your email address",
     3: "Enter your address details",
   };
+
+  const verificationEmail = isGuestRegistration
+    ? guestMaskedEmail
+    : personalDetails.email;
 
   return (
     <main className="registration-page">
@@ -228,6 +319,7 @@ function RegistrationPage({
             <PersonalDetailsForm
               initialData={personalDetails}
               onContinue={handlePersonalDetailsContinue}
+              onLookupGuest={handleGuestLookup}
               isSubmitting={isSubmitting}
             />
           )}
@@ -239,7 +331,7 @@ function RegistrationPage({
             >
               <p className="registration-hint">
                 Enter the 6-digit OTP sent to{" "}
-                <strong>{personalDetails.email}</strong>.
+                <strong>{verificationEmail || "your registered email"}</strong>.
               </p>
 
               <div className="registration-field">
@@ -273,7 +365,6 @@ function RegistrationPage({
                 {isSubmitting ? "Verifying..." : "Verify Email"}
               </button>
 
-              
               <div className="registration-actions">
                 <button
                   type="button"
@@ -297,7 +388,6 @@ function RegistrationPage({
                   {isResending ? "Sending..." : "Resend OTP"}
                 </button>
               </div>
-
             </form>
           )}
 
@@ -306,6 +396,7 @@ function RegistrationPage({
               initialData={addressDetails}
               onBack={() => {
                 setError("");
+                setSuccessMessage("");
                 setCurrentStep(2);
               }}
               onSubmit={handleAddressDetailsSubmit}

@@ -631,3 +631,80 @@
     justify-content: space-between;
   }
 }
+
+
+/* Guest view action button */
+.guest-view-button {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  color: #5276ad;
+  background: #edf3fc;
+  border: 1px solid #e1eaf8;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.guest-view-button:hover {
+  background: #dfeafa;
+}
+
+/* Guest details modal */
+.guest-view-modal {
+  max-width: 680px;
+}
+
+.guest-view-section {
+  margin-top: 22px;
+}
+
+.guest-view-section h4 {
+  margin: 0 0 14px;
+  padding-bottom: 9px;
+  color: #72551e;
+  border-bottom: 1px solid #eee8dc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.guest-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 20px;
+}
+
+.guest-view-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.guest-view-grid span {
+  color: #898693;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.guest-view-grid strong {
+  color: #34313f;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.guest-view-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  .guest-view-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guest-view-full {
+    grid-column: auto;
+  }
+}

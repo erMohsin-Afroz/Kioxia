@@ -14,19 +14,36 @@ export interface PersonalDetails {
   invitationToken: string;
 }
 
+interface GuestLookupResult {
+  invitationFound: boolean;
+  maskedEmail?: string | null;
+}
+
 interface PersonalDetailsFormProps {
   initialData: PersonalDetails;
   onContinue: (data: PersonalDetails) => void | Promise<void>;
+  onLookupGuest: (
+    name: string,
+    mobile: string,
+  ) => Promise<GuestLookupResult>;
   isSubmitting?: boolean;
 }
 
 function PersonalDetailsForm({
   initialData,
   onContinue,
+  onLookupGuest,
   isSubmitting = false,
 }: PersonalDetailsFormProps) {
   const [formData, setFormData] =
     useState<PersonalDetails>(initialData);
+
+  const [isGuest, setIsGuest] = useState(false);
+  const [isCheckingInvitation, setIsCheckingInvitation] =
+    useState(false);
+  const [maskedEmail, setMaskedEmail] = useState("");
+  const [lookupMessage, setLookupMessage] = useState("");
+  const [lookupError, setLookupError] = useState("");
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -37,6 +54,13 @@ function PersonalDetailsForm({
       ...previous,
       [name]: value,
     }));
+
+    if (name === "name" || name === "mobile") {
+      setIsGuest(false);
+      setMaskedEmail("");
+      setLookupMessage("");
+      setLookupError("");
+    }
   };
 
   const handleDateChange = (
@@ -73,17 +97,52 @@ function PersonalDetailsForm({
     }));
   };
 
-  const handleDatePickerClick = (
-    event: React.MouseEvent<HTMLInputElement>,
-  ) => {
-    const input = event.currentTarget;
+  const handleGuestLookup = async () => {
+    setLookupError("");
+    setLookupMessage("");
 
-    if (typeof input.showPicker === "function") {
-      try {
-        input.showPicker();
-      } catch {
-        // Browser will use its default date picker behavior.
+    const name = formData.name.trim();
+    const mobile = formData.mobile.trim();
+
+    if (name.length < 2) {
+      setLookupError("Please enter your full name first.");
+      return;
+    }
+
+    if (mobile.length < 8) {
+      setLookupError("Please enter a valid mobile number first.");
+      return;
+    }
+
+    try {
+      setIsCheckingInvitation(true);
+
+      const result = await onLookupGuest(name, mobile);
+
+      if (result.invitationFound) {
+        setIsGuest(true);
+        setMaskedEmail(result.maskedEmail || "");
+        setLookupMessage(
+          "Guest invitation found. Set your password to continue.",
+        );
+      } else {
+        setIsGuest(false);
+        setMaskedEmail("");
+        setLookupMessage(
+          "No guest invitation found. You can continue with normal registration.",
+        );
       }
+    } catch (error: unknown) {
+      setIsGuest(false);
+      setMaskedEmail("");
+
+      setLookupError(
+        error instanceof Error
+          ? error.message
+          : "Unable to check invitation. Please try again.",
+      );
+    } finally {
+      setIsCheckingInvitation(false);
     }
   };
 
@@ -92,7 +151,7 @@ function PersonalDetailsForm({
   ) => {
     event.preventDefault();
 
-    if (isSubmitting) return;
+    if (isSubmitting || isCheckingInvitation) return;
 
     onContinue(formData);
   };
@@ -108,7 +167,6 @@ function PersonalDetailsForm({
   return (
     <form className="registration-form" onSubmit={handleSubmit}>
       <div className="registration-fields-grid">
-
         <div className="registration-field">
           <label htmlFor="registration-name">
             Full Name <span>*</span>
@@ -125,7 +183,7 @@ function PersonalDetailsForm({
             minLength={2}
             maxLength={100}
             required
-            disabled={isSubmitting}
+            disabled={isSubmitting || isCheckingInvitation}
           />
         </div>
 
@@ -145,28 +203,47 @@ function PersonalDetailsForm({
             minLength={8}
             maxLength={20}
             required
-            disabled={isSubmitting}
+            disabled={isSubmitting || isCheckingInvitation}
           />
         </div>
 
         <div className="registration-field registration-field-full">
-          <label htmlFor="registration-email">
-            Email Address <span>*</span>
-          </label>
-
-          <input
-            id="registration-email"
-            name="email"
-            type="email"
-            placeholder="Enter your email address"
-            value={formData.email}
-            onChange={handleChange}
-            autoComplete="email"
-            maxLength={254}
-            required
-            disabled={isSubmitting}
-          />
+          <button
+            type="button"
+            className="registration-continue-button"
+            onClick={handleGuestLookup}
+            disabled={isSubmitting || isCheckingInvitation}
+          >
+            {isCheckingInvitation
+              ? "Checking Invitation..."
+              : "Check Guest Invitation"}
+          </button>
         </div>
+
+        {lookupError && (
+          <p
+            className="registration-error registration-field-full"
+            role="alert"
+          >
+            {lookupError}
+          </p>
+        )}
+
+        {lookupMessage && (
+          <p
+            className="registration-success registration-field-full"
+            role="status"
+          >
+            {lookupMessage}
+          </p>
+        )}
+
+        {isGuest && maskedEmail && (
+          <p className="registration-hint registration-field-full">
+            Your verification OTP will be sent to{" "}
+            <strong>{maskedEmail}</strong>.
+          </p>
+        )}
 
         <div className="registration-field registration-field-full">
           <label htmlFor="registration-password">
@@ -192,139 +269,153 @@ function PersonalDetailsForm({
           </small>
         </div>
 
-        {/* Date of Birth */}
-        <div className="registration-field">
-          <label htmlFor="registration-dob">
-            Date of Birth <span>*</span>
-          </label>
-
-          <input
-            id="registration-dob"
-            className="registration-date-input"
-            name="dateOfBirth"
-            type="date"
-            value={formData.dateOfBirth}
-            onChange={handleDateChange}
-            onClick={handleDatePickerClick}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                handleDatePickerClick({
-                  currentTarget: event.currentTarget,
-                } as React.MouseEvent<HTMLInputElement>);
-              }
-            }}
-            max={maxDate}
-            required
-            disabled={isSubmitting}
-            aria-label="Select date of birth"
-          />
-        </div>
-
-        {/* Automatically Calculated Age */}
-        <div className="registration-field">
-          <label htmlFor="registration-age">
-            Age
-          </label>
-
-          <input
-            id="registration-age"
-            name="age"
-            type="number"
-            placeholder="Age"
-            value={formData.age}
-            readOnly
-          />
-        </div>
-
-        <div className="registration-field registration-field-full">
-          <label htmlFor="registration-gender">
-            Gender <span>*</span>
-          </label>
-
-          <select
-            id="registration-gender"
-            name="gender"
-            value={formData.gender}
-            onChange={handleChange}
-            required
-            disabled={isSubmitting}
-          >
-            <option value="">Select Gender</option>
-            <option value="MALE">Male</option>
-            <option value="FEMALE">Female</option>
-            <option value="OTHER">Other</option>
-          </select>
-        </div>
-
-        <div className="registration-field registration-field-full">
-          <label htmlFor="registration-role">
-            Registration Type <span>*</span>
-          </label>
-
-          <select
-            id="registration-role"
-            name="role"
-            value={formData.role}
-            onChange={handleChange}
-            required
-            disabled={isSubmitting}
-          >
-            <option value="USER">User</option>
-            <option value="ADMIN">Admin</option>
-          </select>
-        </div>
-
-        {formData.role === "ADMIN" && (
+        {!isGuest && (
           <>
             <div className="registration-field registration-field-full">
-              <label htmlFor="admin-bootstrap-secret">
-                Admin Bootstrap Secret
+              <label htmlFor="registration-email">
+                Email Address <span>*</span>
               </label>
 
               <input
-                id="admin-bootstrap-secret"
-                name="adminBootstrapSecret"
-                type="password"
-                placeholder="Enter bootstrap secret (first admin only)"
-                value={formData.adminBootstrapSecret}
+                id="registration-email"
+                name="email"
+                type="email"
+                placeholder="Enter your email address"
+                value={formData.email}
                 onChange={handleChange}
-                autoComplete="off"
+                autoComplete="email"
+                maxLength={254}
+                required
                 disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="registration-field">
+              <label htmlFor="registration-dob">
+                Date of Birth <span>*</span>
+              </label>
+
+              <input
+                id="registration-dob"
+                className="registration-date-input"
+                name="dateOfBirth"
+                type="date"
+                value={formData.dateOfBirth}
+                onChange={handleDateChange}
+                max={maxDate}
+                required
+                disabled={isSubmitting}
+                aria-label="Select date of birth"
+              />
+            </div>
+
+            <div className="registration-field">
+              <label htmlFor="registration-age">Age</label>
+
+              <input
+                id="registration-age"
+                name="age"
+                type="number"
+                placeholder="Age"
+                value={formData.age}
+                readOnly
               />
             </div>
 
             <div className="registration-field registration-field-full">
-              <label htmlFor="admin-invitation-token">
-                Admin Invitation Token
+              <label htmlFor="registration-gender">
+                Gender <span>*</span>
               </label>
 
-              <input
-                id="admin-invitation-token"
-                name="invitationToken"
-                type="text"
-                placeholder="Enter admin invitation token"
-                value={formData.invitationToken}
+              <select
+                id="registration-gender"
+                name="gender"
+                value={formData.gender}
                 onChange={handleChange}
-                autoComplete="off"
+                required
                 disabled={isSubmitting}
-              />
+              >
+                <option value="">Select Gender</option>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
+              </select>
             </div>
 
-            <p className="registration-hint registration-field-full">
-              Admin registration requires either the bootstrap secret
-              or a valid invitation token. Do not enter both.
-            </p>
+            <div className="registration-field registration-field-full">
+              <label htmlFor="registration-role">
+                Registration Type <span>*</span>
+              </label>
+
+              <select
+                id="registration-role"
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                required
+                disabled={isSubmitting}
+              >
+                <option value="USER">User</option>
+                <option value="ADMIN">Admin</option>
+              </select>
+            </div>
+
+            {formData.role === "ADMIN" && (
+              <>
+                <div className="registration-field registration-field-full">
+                  <label htmlFor="admin-bootstrap-secret">
+                    Admin Bootstrap Secret
+                  </label>
+
+                  <input
+                    id="admin-bootstrap-secret"
+                    name="adminBootstrapSecret"
+                    type="password"
+                    placeholder="Enter bootstrap secret (first admin only)"
+                    value={formData.adminBootstrapSecret}
+                    onChange={handleChange}
+                    autoComplete="off"
+                    disabled={isSubmitting}
+                  />
+                </div>
+
+                <div className="registration-field registration-field-full">
+                  <label htmlFor="admin-invitation-token">
+                    Admin Invitation Token
+                  </label>
+
+                  <input
+                    id="admin-invitation-token"
+                    name="invitationToken"
+                    type="text"
+                    placeholder="Enter admin invitation token"
+                    value={formData.invitationToken}
+                    onChange={handleChange}
+                    autoComplete="off"
+                    disabled={isSubmitting}
+                  />
+                </div>
+
+                <p className="registration-hint registration-field-full">
+                  Admin registration requires either the bootstrap secret
+                  or a valid invitation token. Do not enter both.
+                </p>
+              </>
+            )}
           </>
         )}
-
       </div>
 
       <button
         type="submit"
         className="registration-continue-button"
-        disabled={isSubmitting}
+        disabled={isSubmitting || isCheckingInvitation}
       >
-        {isSubmitting ? "Please wait..." : "Continue"}
+        {isSubmitting
+          ? "Please wait..."
+          : isGuest
+            ? "Continue to Email Verification"
+            : "Continue"}
       </button>
     </form>
   );

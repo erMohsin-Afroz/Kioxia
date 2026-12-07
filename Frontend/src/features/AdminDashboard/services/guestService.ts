@@ -89,19 +89,39 @@ export const getGuests = async (
   status: string,
 ): Promise<GuestListResult> => {
   try {
-    const response = await api.get<ApiResponse<GuestListResult>>(
-      "/admin/guests",
-      {
-        params: {
-          page,
-          limit,
-          ...(search.trim() ? { search: search.trim() } : {}),
-          ...(status ? { status } : {}),
-        },
+    const response = await api.get<
+      ApiResponse<Partial<GuestListResult> & Record<string, unknown>>
+    >("/admin/guests", {
+      params: {
+        page,
+        limit,
+        ...(search.trim() ? { search: search.trim() } : {}),
+        ...(status ? { status } : {}),
       },
+    });
+
+    const payload = response.data.data;
+
+    const guestRecords = Array.isArray(payload.guests)
+      ? (payload.guests as Guest[])
+      : [];
+
+    const total = Number(
+      payload.filteredTotal ??
+        payload.total ??
+        payload.totalCount ??
+        payload.totalGuests ??
+        guestRecords.length,
     );
 
-    return response.data.data;
+    return {
+      totalGuests: Number(payload.totalGuests ?? total ?? 0),
+      registeredGuests: Number(payload.registeredGuests ?? 0),
+      filteredTotal: Number.isFinite(total)
+        ? total
+        : guestRecords.length,
+      guests: guestRecords,
+    };
   } catch (error) {
     return parseError(error);
   }
@@ -127,7 +147,7 @@ export const updateGuest = async (
   data: Partial<GuestInput>,
 ): Promise<Guest> => {
   try {
-    const response = await api.put<ApiResponse<{ guest: Guest }>>(
+    const response = await api.patch<ApiResponse<{ guest: Guest }>>(
       `/admin/guests/${encodeURIComponent(id)}`,
       data,
     );
@@ -183,10 +203,7 @@ export const importGuestsCsv = async (
   try {
     const response = await api.post<
       ApiResponse<GuestImportResult>
-    >(
-      "/admin/guests/import",
-      { csv },
-    );
+    >("/admin/guests/import", { csv });
 
     return response.data.data;
   } catch (error) {

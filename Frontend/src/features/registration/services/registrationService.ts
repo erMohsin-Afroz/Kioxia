@@ -14,6 +14,16 @@ export interface AddressDetails {
   country: string;
 }
 
+export interface GuestPrefill {
+  name: string;
+  mobile: string;
+  email: string;
+  age: number;
+  dateOfBirth: string;
+  gender: string;
+  address: AddressDetails;
+}
+
 interface RegistrationResponse {
   success: boolean;
   code: string;
@@ -26,6 +36,33 @@ interface RegistrationResponse {
   };
 }
 
+interface GuestRegistrationResponse {
+  success: boolean;
+  code: string;
+  message: string;
+  data: {
+    userId: string;
+    registrationToken: string;
+    nextStep: string;
+  };
+}
+
+interface GuestLookupApiResponse {
+  success: boolean;
+  code: string;
+  message: string;
+  data: {
+    invitationFound: boolean;
+    maskedEmail: string | null;
+  };
+}
+
+// Normalized response used by RegistrationPage and PersonalDetailsForm.
+export interface GuestLookupResponse {
+  invitationFound: boolean;
+  maskedEmail: string | null;
+}
+
 interface CompleteRegistrationResponse {
   success: boolean;
   message: string;
@@ -34,12 +71,14 @@ interface CompleteRegistrationResponse {
   };
 }
 
-interface OtpResponse {
+export interface OtpResponse {
   success: boolean;
   message: string;
   data?: {
     emailVerified?: boolean;
     nextStep?: string;
+    role?: string;
+    guestPrefill?: GuestPrefill | null;
   };
 }
 
@@ -59,6 +98,54 @@ const registrationHeaders = () => {
   };
 };
 
+/**
+ * Check whether a guest invitation exists using name and mobile.
+ * Only a masked email is returned before OTP verification.
+ */
+export const lookupGuestInvitation = async (
+  name: string,
+  mobile: string,
+): Promise<GuestLookupResponse> => {
+  const response = await api.post<GuestLookupApiResponse>(
+    "/users/guest/lookup",
+    {
+      name: name.trim(),
+      mobile: mobile.trim(),
+    },
+  );
+
+  return {
+    invitationFound: response.data.data.invitationFound,
+    maskedEmail: response.data.data.maskedEmail,
+  };
+};
+
+/**
+ * Start guest registration using the existing invitation.
+ * The invited email and personal details are taken from the backend.
+ */
+export const startGuestRegistration = async (
+  name: string,
+  mobile: string,
+  password: string,
+): Promise<GuestRegistrationResponse> => {
+  const response = await api.post<GuestRegistrationResponse>(
+    "/users/guest/register",
+    {
+      name: name.trim(),
+      mobile: mobile.trim(),
+      password,
+    },
+  );
+
+  registrationToken = response.data.data.registrationToken;
+
+  return response.data;
+};
+
+/**
+ * Existing normal public registration flow.
+ */
 export const registerPersonalDetails = async (
   details: PersonalDetails,
 ): Promise<RegistrationResponse> => {
@@ -89,6 +176,10 @@ export const registerPersonalDetails = async (
   return response.data;
 };
 
+/**
+ * Verify registration email OTP.
+ * Guest personal and address details are returned after verification.
+ */
 export const verifyRegistrationOtp = async (
   otp: string,
 ): Promise<OtpResponse> => {

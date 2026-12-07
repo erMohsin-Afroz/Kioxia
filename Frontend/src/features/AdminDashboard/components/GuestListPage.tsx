@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileSpreadsheet,
+  Eye,
 } from "lucide-react";
 
 import {
@@ -109,6 +110,9 @@ const GuestListPage: React.FC = () => {
   const [editingGuest, setEditingGuest] =
     useState<Guest | null>(null);
 
+  const [viewingGuest, setViewingGuest] =
+    useState<Guest | null>(null);
+
   const [formData, setFormData] =
     useState<GuestInput>(EMPTY_FORM);
 
@@ -129,9 +133,14 @@ const GuestListPage: React.FC = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Always keep pagination values numeric and valid.
+  const safeFilteredTotal = Number.isFinite(filteredTotal)
+    ? Math.max(0, filteredTotal)
+    : guests.length;
+
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredTotal / PAGE_SIZE),
+    Math.ceil(safeFilteredTotal / PAGE_SIZE),
   );
 
   useEffect(() => {
@@ -151,13 +160,49 @@ const GuestListPage: React.FC = () => {
 
         if (!active) return;
 
-        setGuests(result.guests);
-        setTotalGuests(result.totalGuests);
-        setRegisteredGuests(result.registeredGuests);
-        setFilteredTotal(result.filteredTotal);
+        const guestRecords = Array.isArray(result.guests)
+          ? result.guests
+          : [];
+
+        const receivedTotal = Number(result.filteredTotal);
+
+        const validFilteredTotal =
+          Number.isFinite(receivedTotal) &&
+          receivedTotal >= 0
+            ? receivedTotal
+            : guestRecords.length;
+
+        setGuests(guestRecords);
+
+        setTotalGuests(
+          Number.isFinite(Number(result.totalGuests))
+            ? Number(result.totalGuests)
+            : 0,
+        );
+
+        setRegisteredGuests(
+          Number.isFinite(Number(result.registeredGuests))
+            ? Number(result.registeredGuests)
+            : 0,
+        );
+
+        setFilteredTotal(validFilteredTotal);
+
+        // If current page becomes invalid after deletion/filtering,
+        // move to the last available page.
+        const availablePages = Math.max(
+          1,
+          Math.ceil(validFilteredTotal / PAGE_SIZE),
+        );
+
+        if (page > availablePages) {
+          setPage(availablePages);
+        }
       } catch (err) {
         if (active) {
           setError(getErrorMessage(err));
+          setGuests([]);
+          setFilteredTotal(0);
         }
       } finally {
         if (active) setLoading(false);
@@ -210,6 +255,10 @@ const GuestListPage: React.FC = () => {
     setShowForm(true);
   };
 
+  const openViewDetails = (guest: Guest) => {
+    setViewingGuest(guest);
+  };
+
   const closeForm = () => {
     if (saving) return;
 
@@ -228,10 +277,7 @@ const GuestListPage: React.FC = () => {
 
     setFormData((previous) => ({
       ...previous,
-      [name]:
-        name === "dateOfBirth"
-          ? value
-          : value,
+      [name]: value,
       ...(name === "dateOfBirth"
         ? { age: calculateAge(value) }
         : {}),
@@ -403,11 +449,13 @@ const GuestListPage: React.FC = () => {
   };
 
   const firstItem =
-    filteredTotal === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+    safeFilteredTotal === 0
+      ? 0
+      : (page - 1) * PAGE_SIZE + 1;
 
   const lastItem = Math.min(
     page * PAGE_SIZE,
-    filteredTotal,
+    safeFilteredTotal,
   );
 
   return (
@@ -463,7 +511,7 @@ const GuestListPage: React.FC = () => {
           </div>
 
           <span className="guest-record-count">
-            {filteredTotal} Guests
+            {safeFilteredTotal} Guests
           </span>
         </div>
 
@@ -594,7 +642,7 @@ const GuestListPage: React.FC = () => {
                     <td>
                       <div className="guest-user-cell">
                         <span className="guest-avatar">
-                          {guest.name.charAt(0).toUpperCase()}
+                          {guest.name?.charAt(0).toUpperCase() || "G"}
                         </span>
 
                         <strong>{guest.name}</strong>
@@ -621,6 +669,18 @@ const GuestListPage: React.FC = () => {
 
                     <td>
                       <div className="guest-row-actions">
+                        {/* View Guest */}
+                        <button
+                          type="button"
+                          className="guest-view-button"
+                          onClick={() => openViewDetails(guest)}
+                          title="View guest"
+                          aria-label={`View ${guest.name}`}
+                        >
+                          <Eye size={17} />
+                        </button>
+
+                        {/* Edit Guest */}
                         <button
                           type="button"
                           className="guest-edit-button"
@@ -631,6 +691,7 @@ const GuestListPage: React.FC = () => {
                           <Pencil size={16} />
                         </button>
 
+                        {/* Delete Guest */}
                         <button
                           type="button"
                           className="guest-delete-button"
@@ -652,16 +713,18 @@ const GuestListPage: React.FC = () => {
           </table>
         </div>
 
+        {/* Pagination */}
         <div className="guest-pagination">
           <span>
-            Showing {firstItem}–{lastItem} of {filteredTotal} guests
+            Showing {firstItem}–{lastItem} of{" "}
+            {safeFilteredTotal} guests
           </span>
 
           <div>
             <button
               type="button"
               disabled={loading || page <= 1}
-              onClick={() => setPage((current) => current - 1)}
+              onClick={() => setPage((current) => Math.max(1, current - 1))}
               aria-label="Previous page"
             >
               <ChevronLeft size={16} />
@@ -675,7 +738,11 @@ const GuestListPage: React.FC = () => {
             <button
               type="button"
               disabled={loading || page >= totalPages}
-              onClick={() => setPage((current) => current + 1)}
+              onClick={() =>
+                setPage((current) =>
+                  Math.min(totalPages, current + 1),
+                )
+              }
               aria-label="Next page"
             >
               Next
@@ -684,6 +751,164 @@ const GuestListPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* View Guest Details Modal */}
+      {viewingGuest && (
+        <div
+          className="guest-modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setViewingGuest(null);
+            }
+          }}
+        >
+          <section
+            className="guest-modal guest-view-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guest-view-title"
+          >
+            <div className="guest-modal-header">
+              <div>
+                <h3 id="guest-view-title">Guest Details</h3>
+                <p>
+                  Complete guest personal and address information.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setViewingGuest(null)}
+                aria-label="Close guest details"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="guest-view-section">
+              <h4>Personal Details</h4>
+
+              <div className="guest-view-grid">
+                <div>
+                  <span>Full Name</span>
+                  <strong>{viewingGuest.name || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Mobile Number</span>
+                  <strong>{viewingGuest.mobile || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Email Address</span>
+                  <strong>{viewingGuest.email || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Date of Birth</span>
+                  <strong>
+                    {formatDate(viewingGuest.dateOfBirth)}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Age</span>
+                  <strong>{viewingGuest.age ?? "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Gender</span>
+                  <strong>{viewingGuest.gender || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Guest Status</span>
+                  <strong>
+                    {viewingGuest.status === "REGISTERED"
+                      ? "Registered"
+                      : "Invited"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Added On</span>
+                  <strong>
+                    {formatDate(viewingGuest.createdAt)}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Registered On</span>
+                  <strong>
+                    {formatDate(
+                      viewingGuest.registeredAt ?? null,
+                    )}
+                  </strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="guest-view-section">
+              <h4>Address Details</h4>
+
+              <div className="guest-view-grid">
+                <div className="guest-view-full">
+                  <span>Address Line 1</span>
+                  <strong>
+                    {viewingGuest.addressLine1 || "—"}
+                  </strong>
+                </div>
+
+                <div className="guest-view-full">
+                  <span>Address Line 2</span>
+                  <strong>
+                    {viewingGuest.addressLine2 || "—"}
+                  </strong>
+                </div>
+
+                <div className="guest-view-full">
+                  <span>Landmark</span>
+                  <strong>
+                    {viewingGuest.landmark || "—"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>City</span>
+                  <strong>{viewingGuest.city || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>State</span>
+                  <strong>{viewingGuest.state || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Postal Code</span>
+                  <strong>
+                    {viewingGuest.postalCode || "—"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Country</span>
+                  <strong>{viewingGuest.country || "—"}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="guest-modal-actions">
+              <button
+                type="button"
+                className="guest-cancel-button"
+                onClick={() => setViewingGuest(null)}
+              >
+                Close
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* Add / Edit Guest Modal */}
       {showForm && (

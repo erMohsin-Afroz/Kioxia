@@ -6,6 +6,13 @@ import {
   mobileSchema,
 } from "./common.schema.js";
 
+// Validates guest invitation lookup requests.
+export const guestRegistrationLookupSchema = z.object({
+  name: nameSchema,
+  mobile: mobileSchema,
+});
+
+// Validates guest registration start requests.
 export const guestRegistrationStartSchema = z.object({
   name: nameSchema,
   mobile: mobileSchema,

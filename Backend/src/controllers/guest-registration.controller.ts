@@ -11,6 +11,66 @@ import { findGuestForRegistration } from "../repositories/guest.repository.js";
 const normalizeMobile = (mobile: string) =>
   mobile.replace(/[\s-]/g, "");
 
+const maskEmail = (email: string): string => {
+  const [localPart, domain] = email.split("@");
+
+  if (!localPart || !domain) {
+    return "******";
+  }
+
+  const visiblePart =
+    localPart.length <= 2
+      ? localPart.charAt(0)
+      : localPart.slice(0, 2);
+
+  return `${visiblePart}${"*".repeat(
+    Math.max(localPart.length - visiblePart.length, 3),
+  )}@${domain}`;
+};
+
+/**
+ * Check whether a pending guest invitation exists.
+ * Only a masked email is returned before OTP verification.
+ */
+export const lookupGuestInvitation = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const name = String(req.body.name).trim();
+  const mobile = normalizeMobile(String(req.body.mobile));
+
+  const guest = await findGuestForRegistration(name, mobile);
+
+  res.setHeader("Cache-Control", "no-store");
+
+  if (!guest) {
+    res.status(200).json({
+      success: true,
+      code: "GUEST_INVITATION_NOT_FOUND",
+      message: "No pending guest invitation was found for these details.",
+      data: {
+        invitationFound: false,
+        maskedEmail: null,
+      },
+    });
+
+    return;
+  }
+
+  res.status(200).json({
+    success: true,
+    code: "GUEST_INVITATION_FOUND",
+    message: "Guest invitation found. Continue to verify your email.",
+    data: {
+      invitationFound: true,
+      maskedEmail: maskEmail(guest.email),
+    },
+  });
+};
+
+/**
+ * Start guest registration and send OTP to the invited email.
+ */
 export const startGuestRegistration = async (
   req: Request,
   res: Response,

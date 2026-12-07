@@ -10,6 +10,7 @@ import {
 } from "../controllers/registration.controller.js";
 
 import {
+  lookupGuestInvitation,
   startGuestRegistration,
 } from "../controllers/guest-registration.controller.js";
 
@@ -27,13 +28,22 @@ import {
 } from "../schemas/registration.schema.js";
 
 import { resumeRegistrationSchema } from "../schemas/auth.schema.js";
+
 import {
+  guestRegistrationLookupSchema,
   guestRegistrationStartSchema,
 } from "../schemas/guest-registration.schema.js";
 
 const router = Router();
 
-// Invited guest registration.
+// Check whether a guest invitation exists.
+router.post(
+  "/guest/lookup",
+  validate(guestRegistrationLookupSchema),
+  lookupGuestInvitation,
+);
+
+// Start invited guest registration.
 router.post(
   "/guest/register",
   validate(guestRegistrationStartSchema),
