@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export interface AddressDetails {
   addressLine1: string;
@@ -25,11 +25,7 @@ function AddressDetailsForm({
   isSubmitting = false,
 }: AddressDetailsFormProps) {
   const [formData, setFormData] =
-    useState<AddressDetails>(initialData);
-
-  // Sync updated guest address details received after OTP verification.
-  useEffect(() => {
-    setFormData({
+    useState<AddressDetails>(() => ({
       addressLine1: initialData.addressLine1 ?? "",
       addressLine2: initialData.addressLine2 ?? "",
       landmark: initialData.landmark ?? "",
@@ -37,8 +33,7 @@ function AddressDetailsForm({
       state: initialData.state ?? "",
       postalCode: initialData.postalCode ?? "",
       country: initialData.country ?? "India",
-    });
-  }, [initialData]);
+    }));
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement>,
