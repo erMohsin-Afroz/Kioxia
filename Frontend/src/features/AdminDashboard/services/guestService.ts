@@ -48,6 +48,20 @@ export interface GuestListResult {
   guests: Guest[];
 }
 
+interface GuestListApiData {
+  guests: Guest[];
+  statistics: {
+    totalGuests: number;
+    registeredGuests: number;
+  };
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
 interface ApiResponse<T> {
   success: boolean;
   message?: string;
@@ -89,38 +103,36 @@ export const getGuests = async (
   status: string,
 ): Promise<GuestListResult> => {
   try {
-    const response = await api.get<
-      ApiResponse<Partial<GuestListResult> & Record<string, unknown>>
-    >("/admin/guests", {
-      params: {
-        page,
-        limit,
-        ...(search.trim() ? { search: search.trim() } : {}),
-        ...(status ? { status } : {}),
+    const response = await api.get<ApiResponse<GuestListApiData>>(
+      "/admin/guests",
+      {
+        params: {
+          page,
+          limit,
+          ...(search.trim() ? { search: search.trim() } : {}),
+          ...(status ? { status } : {}),
+        },
       },
-    });
+    );
 
     const payload = response.data.data;
 
-    const guestRecords = Array.isArray(payload.guests)
-      ? (payload.guests as Guest[])
-      : [];
-
-    const total = Number(
-      payload.filteredTotal ??
-        payload.total ??
-        payload.totalCount ??
-        payload.totalGuests ??
-        guestRecords.length,
-    );
-
     return {
-      totalGuests: Number(payload.totalGuests ?? total ?? 0),
-      registeredGuests: Number(payload.registeredGuests ?? 0),
-      filteredTotal: Number.isFinite(total)
-        ? total
-        : guestRecords.length,
-      guests: guestRecords,
+      guests: payload.guests ?? [],
+
+      // Overall statistics from the backend.
+      totalGuests: Number(
+        payload.statistics?.totalGuests ?? 0,
+      ),
+
+      registeredGuests: Number(
+        payload.statistics?.registeredGuests ?? 0,
+      ),
+
+      // Filtered and paginated total.
+      filteredTotal: Number(
+        payload.pagination?.total ?? 0,
+      ),
     };
   } catch (error) {
     return parseError(error);

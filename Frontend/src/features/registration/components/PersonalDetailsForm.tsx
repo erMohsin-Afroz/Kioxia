@@ -102,15 +102,18 @@ function PersonalDetailsForm({
     setLookupMessage("");
 
     const name = formData.name.trim();
-    const mobile = formData.mobile.trim();
+    const mobile = formData.mobile.replace(/\D/g, "");
 
     if (name.length < 2) {
       setLookupError("Please enter your full name first.");
       return;
     }
 
-    if (mobile.length < 8) {
-      setLookupError("Please enter a valid mobile number first.");
+    // Validate Indian mobile number before calling the API.
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      setLookupError(
+        "Please enter a valid 10-digit mobile number.",
+      );
       return;
     }
 
@@ -196,29 +199,32 @@ function PersonalDetailsForm({
             id="registration-mobile"
             name="mobile"
             type="tel"
-            placeholder="+91 98765 43210"
+            inputMode="numeric"
+            placeholder="Enter 10-digit mobile number"
             value={formData.mobile}
             onChange={handleChange}
             autoComplete="tel"
-            minLength={8}
-            maxLength={20}
+            minLength={10}
+            maxLength={10}
             required
             disabled={isSubmitting || isCheckingInvitation}
           />
         </div>
 
-        <div className="registration-field registration-field-full">
-          <button
-            type="button"
-            className="registration-continue-button"
-            onClick={handleGuestLookup}
-            disabled={isSubmitting || isCheckingInvitation}
-          >
-            {isCheckingInvitation
-              ? "Checking Invitation..."
-              : "Check Guest Invitation"}
-          </button>
-        </div>
+        {!isGuest && (
+          <div className="registration-field registration-field-full">
+            <button
+              type="button"
+              className="registration-continue-button"
+              onClick={handleGuestLookup}
+              disabled={isSubmitting || isCheckingInvitation}
+            >
+              {isCheckingInvitation
+                ? "Checking Invitation..."
+                : "Check Guest Invitation"}
+            </button>
+          </div>
+        )}
 
         {lookupError && (
           <p
